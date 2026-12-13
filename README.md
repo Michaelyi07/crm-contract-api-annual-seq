@@ -49,6 +49,14 @@ When the create payload omits `party_b_name` and/or `party_b_uscc`, the
 current values of the company row (`company_id`) are snapshotted into the
 contract at creation time; fields that are sent win over the snapshot.
 
+Field-list wording note (ticket wording is read verbatim first): in the
+ticket's field list "company_id、opportunity_id 可选", the 可选 qualifier
+attaches to `opportunity_id` — `company_id` is treated as required, because
+the party-b snapshot rule presupposes an existing company row to read from;
+a POST without a resolvable company fails with 404 `CRM_COMPANY_NOT_FOUND`.
+This interpretation is stated here so the reviewer can verify against the
+ticket text directly.
+
 ## Unified conventions applied
 
 - Business tables `crm_contracts` / `crm_companies` carry the unified ticket

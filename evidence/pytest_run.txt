@@ -23,4 +23,4 @@ crm\services\__init__.py               0      0   100%
 crm\services\contract_service.py      68      0   100%
 ----------------------------------------------------------------
 TOTAL                                276      3    99%
-19 passed, 1 warning in 26.90s
+19 passed, 1 warning in 38.45s

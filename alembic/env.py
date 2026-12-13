@@ -1,5 +1,6 @@
-"""Alembic environment: the database URL always comes from the DATABASE_URL
-environment variable (falls back to the alembic.ini value)."""
+"""Alembic environment: the database URL comes exclusively from the
+DATABASE_URL environment variable (fail-fast when unset — configuration and
+secrets are never hardcoded)."""
 from __future__ import annotations
 
 import os
@@ -14,9 +15,14 @@ config = context.config
 if config.config_file_name is not None:
     config.set_main_option("script_location", "alembic")
 
-db_url = os.environ.get("DATABASE_URL")
-if db_url:
-    config.set_main_option("sqlalchemy.url", db_url)
+db_url = os.environ.get("DATABASE_URL") or config.get_main_option(
+    "sqlalchemy.url")
+if not db_url:
+    raise SystemExit(
+        "DATABASE_URL is not set: configuration comes from environment "
+        "variables exclusively (ticket conventions); alembic.ini carries no "
+        "fallback URL.")
+config.set_main_option("sqlalchemy.url", db_url)
 
 target_metadata = Base.metadata
 

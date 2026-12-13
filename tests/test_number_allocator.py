@@ -49,14 +49,16 @@ def test_year_rollover_resets_sequence(pg_database, monkeypatch):
     """AC3: frozen clock 2026-12-31 allocates ...2026-000001; advancing the
     clock to 2027-01-01 resets to ...2027-000001 with a new seq row."""
     company_id = seed_company(pg_database)
-    freeze_clock(monkeypatch, 2026, month=12, day=31)
+    freeze_clock(monkeypatch, 2026, month=12, day=31, hour=23, minute=59,
+                 second=59)
     with make_client() as client:
         before = client.post("/api/crm/contracts",
                              json=contract_payload(company_id),
                              headers=BASE_HEADERS).json()
         assert before["contract_no"] == "HT-2026-000001"
 
-        freeze_clock(monkeypatch, 2027, month=1, day=1)
+        freeze_clock(monkeypatch, 2027, month=1, day=1, hour=0, minute=0,
+                     second=0)
         after = client.post("/api/crm/contracts",
                             json=contract_payload(company_id),
                             headers=BASE_HEADERS).json()

@@ -105,11 +105,13 @@ def seed_contract_direct(db_url: str, org_id: str, status: str,
     return contract_id
 
 
-def freeze_clock(monkeypatch, year: int, month: int = 6, day: int = 15) -> None:
+def freeze_clock(monkeypatch, year: int, month: int = 6, day: int = 15,
+                 hour: int = 12, minute: int = 0, second: int = 0) -> None:
     """Freeze the service clock (the frozen-time rollover test moves it)."""
     import crm.services.contract_service as svc
 
-    frozen = datetime(year, month, day, 12, 0, 0, tzinfo=timezone.utc)
+    frozen = datetime(year, month, day, hour, minute, second,
+                      tzinfo=timezone.utc)
     monkeypatch.setattr(svc, "utc_now", lambda: frozen)
 
 
