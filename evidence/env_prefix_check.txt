@@ -1,0 +1,3 @@
+cmd: python -c <import crm.services.contract_service; print contract_prefix()>
+run1 (no env): rc=0 out={"default": "HT"}
+run2 (CRM_CONTRACT_NO_PREFIX=ZB): rc=0 out={"default": "ZB"}

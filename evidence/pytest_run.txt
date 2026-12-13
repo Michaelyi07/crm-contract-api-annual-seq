@@ -1,0 +1,26 @@
+...................                                                      [100%]
+============================== warnings summary ===============================
+tests/test_contracts_crud.py::test_create_auto_number_success
+  <repo-root>\tests\helpers.py:25: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.14-final-0 _______________
+
+Name                               Stmts   Miss  Cover   Missing
+----------------------------------------------------------------
+crm\__init__.py                        0      0   100%
+crm\api\__init__.py                    0      0   100%
+crm\api\contracts.py                  26      0   100%
+crm\app.py                            14      0   100%
+crm\db.py                             16      0   100%
+crm\deps.py                           29      0   100%
+crm\errors.py                         28      3    89%   44-45, 75
+crm\models.py                         43      0   100%
+crm\schemas.py                        52      0   100%
+crm\services\__init__.py               0      0   100%
+crm\services\contract_service.py      68      0   100%
+----------------------------------------------------------------
+TOTAL                                276      3    99%
+19 passed, 1 warning in 26.90s
